@@ -1,0 +1,253 @@
+/* css/animations.css — motion, glows, and atmospheric effects */
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────────*/
+
+/* Scanline overlay */
+/* (applied via body::after below) */
+
+/* Panel shimmer sweep — a soft diagonal highlight drifts across each panel */
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-140%) skewX(-16deg); }
+  100% { transform: translateX(260%)  skewX(-16deg); }
+}
+
+/* Arc gauge soft breathe */
+@keyframes arc-breathe {
+  0%, 100% { opacity: 0.82; }
+  50%       { opacity: 1;    }
+}
+
+/* Border-flow on header — electric current running along the bottom edge */
+@keyframes header-flow {
+  0%   { background-position: 0%   0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Status bar number flicker — brief digital readout stutter */
+@keyframes si-flicker {
+  0%, 88%, 100% { opacity: 1;    }
+  89%           { opacity: 0.55; }
+  90%           { opacity: 1;    }
+  91%           { opacity: 0.35; }
+  92%           { opacity: 1;    }
+}
+
+/* Pulsing warning for low stats */
+@keyframes pulse-warn {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+
+/* Stat-tracker flash on value change */
+@keyframes stat-flash-anim {
+  0%   { box-shadow: 0 0 0 0   rgba(79,195,247,0);    }
+  25%  { box-shadow: 0 0 0 4px rgba(79,195,247,0.4);  }
+  100% { box-shadow: 0 0 0 0   rgba(79,195,247,0);    }
+}
+
+/* Panel entrance */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Page boot flash — screen-turn-on feel */
+@keyframes boot-flash {
+  0%   { opacity: 0;   }
+  8%   { opacity: 1;   }
+  10%  { opacity: 0.3; }
+  13%  { opacity: 1;   }
+  100% { opacity: 1;   }
+}
+
+/* Active tab indicator glow pulse */
+@keyframes tab-glow {
+  0%, 100% { box-shadow: 0 1px 4px rgba(79,195,247,0.3); }
+  50%       { box-shadow: 0 1px 10px rgba(79,195,247,0.8); }
+}
+
+/* ─── Scanline overlay ───────────────────────────────────────────────────────*/
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0)     0px,
+    rgba(0,0,0,0)     1px,
+    rgba(0,0,0,0.038) 1px,
+    rgba(0,0,0,0.038) 2px
+  );
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* ─── Lightning canvas ───────────────────────────────────────────────────────*/
+#lightning-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ─── Boot flash ─────────────────────────────────────────────────────────────*/
+#app { animation: boot-flash 0.6s ease-out; }
+
+/* ─── Shimmer sweep on panels ────────────────────────────────────────────────*/
+/* Each panel gets an ::after sweep; ::before is already the top-edge highlight */
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 45%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.028) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-16deg);
+  animation: shimmer-sweep 16s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Shimmer sweep on stat trackers */
+.stat-tracker::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 50%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.04) 50%,
+    transparent
+  );
+  transform: translateX(-140%) skewX(-16deg);
+  animation: shimmer-sweep 13s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+  /* delay per card via CSS custom property set in render.js */
+  animation-delay: calc(var(--i, 0) * -2.17s);
+}
+
+/* Stagger shimmer on panels within each section using different durations
+   so they desynchronise naturally over time */
+.emergency-panel::after { animation-duration: 15s; }
+.turn-panel::after      { animation-duration: 19s; }
+
+.combat-tab    > .combat-section:nth-child(1)::after { animation-duration: 17s; animation-delay: 0s; }
+.combat-tab    > .combat-section:nth-child(2)::after { animation-duration: 17s; animation-delay: -5.6s; }
+.combat-tab    > .combat-section:nth-child(3)::after { animation-duration: 17s; animation-delay: -11.3s; }
+.combat-tab    > .combat-section:nth-child(4)::after { animation-duration: 17s; animation-delay: -14s; }
+
+.reference-tab > .ref-section:nth-child(1)::after   { animation-duration: 21s; animation-delay: 0s; }
+.reference-tab > .ref-section:nth-child(2)::after   { animation-duration: 21s; animation-delay: -4.2s; }
+.reference-tab > .ref-section:nth-child(3)::after   { animation-duration: 21s; animation-delay: -8.4s; }
+.reference-tab > .ref-section:nth-child(4)::after   { animation-duration: 21s; animation-delay: -12.6s; }
+.reference-tab > .ref-section:nth-child(5)::after   { animation-duration: 21s; animation-delay: -16.8s; }
+
+.class-masthead::after { animation-duration: 23s; }
+.class-tab > .class-section:nth-child(2)::after { animation-duration: 19s; animation-delay: -4s; }
+.class-tab > .class-section:nth-child(3)::after { animation-duration: 19s; animation-delay: -9s; }
+.class-tab > .class-section:nth-child(4)::after { animation-duration: 19s; animation-delay: -14s; }
+
+/* ─── Arc gauge breathe ──────────────────────────────────────────────────────*/
+.arc-fill {
+  animation: arc-breathe 4s ease-in-out infinite;
+  /* transition handles stroke-dashoffset changes; animation handles opacity — no conflict */
+}
+
+/* ─── Status bar number flicker ──────────────────────────────────────────────*/
+.si-val { animation: si-flicker 14s linear infinite; }
+.si-item:nth-child(2) .si-val { animation-delay: -2.1s;  }
+.si-item:nth-child(3) .si-val { animation-delay: -5.3s;  }
+.si-item:nth-child(4) .si-val { animation-delay: -8.7s;  }
+.si-item:nth-child(5) .si-val { animation-delay: -11.2s; }
+
+/* ─── Stat-tracker flash on value change ────────────────────────────────────*/
+.stat-flash { animation: stat-flash-anim 0.45s ease-out forwards; }
+
+/* ─── Pulsing warning on low stat ───────────────────────────────────────────*/
+.stat-tracker.low .gauge-num { animation: pulse-warn 1.4s ease-in-out infinite; }
+
+/* ─── Active tab indicator glow ─────────────────────────────────────────────*/
+.tab-btn {
+  position: relative;
+  overflow: hidden;
+}
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; right: 50%;
+  height: 2px;
+  background: var(--accent);
+  transition: left 0.2s ease, right 0.2s ease;
+}
+.tab-btn.active::after {
+  left: 0; right: 0;
+  animation: tab-glow 2.2s ease-in-out infinite;
+}
+
+/* ─── Panel entrance ─────────────────────────────────────────────────────────*/
+.combat-section, .ref-section, .class-section,
+.class-masthead, .turn-panel, .emergency-panel {
+  animation: panel-in 0.22s ease-out both;
+}
+
+.combat-tab     > *:nth-child(2) { animation-delay: 0.04s; }
+.combat-tab     > *:nth-child(3) { animation-delay: 0.08s; }
+.combat-tab     > *:nth-child(4) { animation-delay: 0.12s; }
+.reference-tab  > *:nth-child(2) { animation-delay: 0.04s; }
+.reference-tab  > *:nth-child(3) { animation-delay: 0.08s; }
+.reference-tab  > *:nth-child(4) { animation-delay: 0.12s; }
+.reference-tab  > *:nth-child(5) { animation-delay: 0.16s; }
+.reference-tab  > *:nth-child(6) { animation-delay: 0.20s; }
+.class-tab      > *:nth-child(2) { animation-delay: 0.04s; }
+.class-tab      > *:nth-child(3) { animation-delay: 0.08s; }
+.class-tab      > *:nth-child(4) { animation-delay: 0.12s; }
+
+/* ─── Stat tracker entrance stagger ─────────────────────────────────────────*/
+.stat-tracker { animation: panel-in 0.2s ease-out both; }
+.stat-grid > *:nth-child(1) { animation-delay: 0.00s; }
+.stat-grid > *:nth-child(2) { animation-delay: 0.04s; }
+.stat-grid > *:nth-child(3) { animation-delay: 0.08s; }
+.stat-grid > *:nth-child(4) { animation-delay: 0.12s; }
+.stat-grid > *:nth-child(5) { animation-delay: 0.16s; }
+.stat-grid > *:nth-child(6) { animation-delay: 0.20s; }
+
+/* ─── Button press ripple ────────────────────────────────────────────────────*/
+.btn-adj, .will-btn, .tab-btn { position: relative; overflow: hidden; }
+.btn-adj::before, .will-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.15s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.btn-adj:active::before  { background: rgba(255,255,255,0.08); }
+.will-btn:active::before { background: rgba(255,201,71,0.08); }
+
+/* ─── Accent glow on header char-name ───────────────────────────────────────*/
+.char-name { text-shadow: 0 0 14px rgba(79,195,247,0.5); }
+
+/* ─── Gold glow on star rows ─────────────────────────────────────────────────*/
+.star-row td:first-child .ab-name { text-shadow: 0 0 10px rgba(255,201,71,0.4); }
+
+/* ─── Checklist check animation ─────────────────────────────────────────────*/
+.check-box { transition: transform 0.1s; }
+.checklist-item:active .check-box { transform: scale(0.9); }
+
+/* ─── Respects reduced-motion preference ────────────────────────────────────*/
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  #lightning-canvas { display: none; }
+}
+

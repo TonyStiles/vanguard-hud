@@ -1,0 +1,187 @@
+/* css/layout.css — responsive structural layout */
+
+/* ── App max-width on desktop ── */
+html { height: 100%; }
+body {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 2px,
+      rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px
+    ),
+    linear-gradient(180deg, #1a2436 0%, #111928 100%);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.char-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.char-name {
+  font-family: var(--f-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.class-select {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-family: var(--f-display);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition);
+}
+.class-select:hover { border-color: var(--accent); }
+.class-select option { background: var(--bg-panel); }
+
+/* ── Status bar ── */
+.status-bar {
+  flex-shrink: 0;
+  /* visual styles in panels.css */
+}
+
+/* ── Tab bar — always visible, never scrolls ── */
+.tab-bar {
+  display: flex;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-dim);
+  flex-shrink: 0;
+  position: sticky; /* belt-and-braces: sticks even if outer scroll ever fires */
+  top: 0;
+  z-index: 50;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 44px;
+  padding: 11px 6px 9px;
+  font-family: var(--f-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+.tab-btn:hover  { color: var(--text); background: var(--bg-panel); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Tab content ── */
+.tab-content {
+  flex: 1;
+  min-height: 0; /* crucial: lets flex item shrink so only this scrolls */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── HUD stat grid ── */
+.hud-tab    { display: flex; flex-direction: column; gap: 12px; }
+.stat-grid  {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* When a stat-tracker is alone in the last row of a 3-col grid (e.g. 7th item),
+   place it in the centre column */
+@media (min-width: 541px) {
+  .stat-grid > .stat-tracker:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+/* On mobile 2-col: lone last item spans full row, capped to half width + centred */
+@media (max-width: 540px) {
+  .stat-grid > .stat-tracker:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 4px);
+    justify-self: center;
+  }
+}
+
+/* ── Combat / Reference / Class tabs ── */
+.combat-tab, .reference-tab, .class-tab { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Turn tab ── */
+.turn-tab { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Table wrap (horizontal scroll on small screens) ── */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────*/
+
+@media (max-width: 540px) {
+  .tab-content { padding: 8px; gap: 8px; }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (min-width: 900px) {
+  .tab-content { padding: 16px; }
+
+  .stat-grid {
+    grid-template-columns: repeat(3, minmax(160px, 240px));
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .ability-table .col-name { min-width: 160px; }
+}

@@ -1,0 +1,18 @@
+I'd like you to create a web page to support players in the Vanguard role playing game.
+
+- Once downloaded to browser it must be entirely self contained
+- It must store all information in local storage
+- Character classes should be selectable to swap out the current selection and all properties with the selected
+- Initially there will be one fully filled out class - Ronin, make another example
+- Each class must be defined in a markdown document embedded in a js for that class
+- It must be intuitive for a human to modify the js files with the embedded markdown
+- Maybe you'll need to create a specification for the rules of how that markdown works
+- You'll need to device a language in the markdown for defining the concepts
+- Have a look at spreadsheet which details the Ronin character and also the explanatory document.
+- The UI must be very swish and pleasing - try to incorporate shiny metal panels with a sci fi theme
+- Would be nice if we can have light animations
+- The player must be able to navigate the information easily with tabs etc
+- They must be able to see and edit their key attributes by buttons e.g. +1, -1, +5, -5, reset etc
+- It's got to be super easy to use during a game
+- It must look nice on a desktop, on a tablet and on a standard phone screen - so adaptive UI.
+-
