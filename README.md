@@ -37,7 +37,7 @@ Whenever you change any files (class definitions, CSS, JS), players automaticall
 
 1. **Bump the cache version** in `sw.js` — change the first line:
    ```js
-   const CACHE = 'vanguard-hud-v6';  // ← increment this number
+   const CACHE = "vanguard-hud-v6"; // ← increment this number
    ```
 2. Push all changed files to GitHub.
 3. When a player next visits or refreshes the page, their browser detects the new service worker, installs it, and **the app automatically reloads with fresh files** (they'll see a brief "Update ready — reloading…" toast).
@@ -76,15 +76,13 @@ This catches stray braces and typos before they reach users.
 
 ## Adding a New Class
 
-1. Copy `classes/ronin.js` to `classes/my-class.js`.
-2. Edit the template literal — see the [Class Definition DSL](#class-definition-dsl) section below.
-3. Import it in `js/app.js`:
+1. Create `classes/my-class.js` using the DSL — copy `classes/ronin.js` as a template.
+2. Add **one line** to `classes/index.js`:
    ```js
-   import myClassMd from '../classes/my-class.js';
-   // ...
-   register(myClassMd);
+   export { default as MyClass } from "./my-class.js";
    ```
-4. Done — the class appears in the dropdown automatically.
+3. Bump the cache version in `sw.js` and push to GitHub.
+   The new class appears in the dropdown immediately — no other files need touching.
 
 ---
 
@@ -160,26 +158,29 @@ Full-day | +5 Willpower, full recovery.
 ```
 
 ### Type values (colour-coded)
-| Type | Colour |
-|------|--------|
-| `MELEE` | Red |
-| `MAGIC` | Purple |
-| `RANGE` | Green |
-| `REACT` | Blue |
-| `PASSIVE` | Grey |
-| `SCAN` | Cyan |
-| `INFO` | Gold banner (non-row reference note) |
+
+| Type      | Colour                               |
+| --------- | ------------------------------------ |
+| `MELEE`   | Red                                  |
+| `MAGIC`   | Purple                               |
+| `RANGE`   | Green                                |
+| `REACT`   | Blue                                 |
+| `PASSIVE` | Grey                                 |
+| `SCAN`    | Cyan                                 |
+| `INFO`    | Gold banner (non-row reference note) |
 
 ### Section tags
+
 - `## Section Title [react]` — routes this abilities section to the REACT tab.
 - Everything else goes to the OFFENCE tab.
 
 ### DSL symbols
-| Symbol | Meaning |
-|--------|---------|
-| `\|` | Column separator |
-| `▸` | Warning/note line (appears after the row it annotates) |
-| `::` | Inline warning (checklist items) |
+
+| Symbol | Meaning                                                   |
+| ------ | --------------------------------------------------------- |
+| `\|`   | Column separator                                          |
+| `▸`    | Warning/note line (appears after the row it annotates)    |
+| `::`   | Inline warning (checklist items)                          |
 | `star` | Final field — marks ability as signature (gold highlight) |
 
 ---
@@ -213,15 +214,15 @@ css/
 
 ## Stat Keys & Colours
 
-| Key | Colour | Notes |
-|-----|--------|-------|
-| AP | Electric blue | Action Points |
-| SP | Cyan | Shield Points |
-| HP | Red | Hull Points |
-| DEF | Steel grey | Defence / Armour Class |
-| MP | Green | Movement; supports `secondary` + `steps` |
-| Willpower | Gold | Emergency resource |
-| UltCharge | Purple | Starts at 0; needs 10 |
+| Key       | Colour        | Notes                                    |
+| --------- | ------------- | ---------------------------------------- |
+| AP        | Electric blue | Action Points                            |
+| SP        | Cyan          | Shield Points                            |
+| HP        | Red           | Hull Points                              |
+| DEF       | Steel grey    | Defence / Armour Class                   |
+| MP        | Green         | Movement; supports `secondary` + `steps` |
+| Willpower | Gold          | Emergency resource                       |
+| UltCharge | Purple        | Starts at 0; needs 10                    |
 
 Add any additional stat key to `STAT_COLORS` in `js/render.js` to give it a custom colour.
 

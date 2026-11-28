@@ -75,11 +75,24 @@ body::after {
     0deg,
     rgba(0,0,0,0)     0px,
     rgba(0,0,0,0)     1px,
-    rgba(0,0,0,0.038) 1px,
-    rgba(0,0,0,0.038) 2px
+    rgba(0,0,0,0.045) 1px,
+    rgba(0,0,0,0.045) 2px
   );
   pointer-events: none;
   z-index: 9000;
+}
+
+/* ─── Subtle hex/grid background ────────────────────────────────────────────*/
+#app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(93, 211, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 211, 255, 0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ─── Lightning canvas ───────────────────────────────────────────────────────*/

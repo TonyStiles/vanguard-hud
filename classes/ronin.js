@@ -6,7 +6,7 @@ icon: ⚡
 
 # STATS
 AP        | 10  | Action Points (refreshes each round)
-SP        | 10  | Shield Points (take damage first)
+SP        | 16  | Shield Points (take damage first)
 HP        | 2   | Hull Points
 DEF       | 3   | Defence (armour class — pierce must equal or exceed to damage hull) | start=3
 MP        | 300 | Movement (outdoor / indoor) | secondary=75 steps=5,20

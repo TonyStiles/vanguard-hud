@@ -1,10 +1,9 @@
 // js/app.js — entry point: wires parser, state, render and events
 
-import { parseClassDefinition }              from './parser.js';
-import * as state                            from './state.js';
-import * as render                           from './render.js';
-import roninMd                               from '../classes/ronin.js';
-import sentinelMd                            from '../classes/sentinel.js';
+import { parseClassDefinition }  from './parser.js';
+import * as state                 from './state.js';
+import * as render                from './render.js';
+import * as classMds              from '../classes/index.js';
 
 // ─── Class registry ───────────────────────────────────────────────────────────
 
@@ -15,8 +14,9 @@ function register(md) {
   CLASSES[data.meta.name] = data;
 }
 
-register(roninMd);
-register(sentinelMd);
+for (const md of Object.values(classMds)) {
+  register(md);
+}
 
 const classNames = Object.keys(CLASSES);
 
@@ -28,6 +28,7 @@ state.setCurrentClass(activeClass);
 state.initClassStats(activeClass, CLASSES[activeClass].stats);
 
 let activeTab = 'hud';
+const tabScrollPositions = {};
 
 // ─── Initial render ───────────────────────────────────────────────────────────
 
@@ -97,14 +98,17 @@ function handleAction(data, el) {
 // ─── Tab switching ────────────────────────────────────────────────────────────
 
 function switchTab(tab) {
+  const content = document.getElementById('tab-content');
+  if (content) tabScrollPositions[activeTab] = content.scrollTop;
+
   activeTab = tab;
   document.querySelectorAll('.tab-btn').forEach(b => {
     const isActive = b.dataset.tab === tab;
     b.classList.toggle('active', isActive);
     b.setAttribute('aria-selected', isActive);
   });
-  document.getElementById('tab-content').innerHTML =
-    render.renderTab(tab, CLASSES[activeClass], state);
+  content.innerHTML = render.renderTab(tab, CLASSES[activeClass], state);
+  content.scrollTop = tabScrollPositions[tab] || 0;
 }
 
 // ─── Stat adjustments ────────────────────────────────────────────────────────
@@ -197,18 +201,20 @@ function switchClass(name) {
   if (!CLASSES[name] || name === activeClass) return;
 
   const ok = confirm(
-    `Switch to ${name}?\n\nThis will reset all of ${name}'s stats to their starting values.`
+    `Switch to ${name}?\n\nThis will reset ${activeClass}'s current stats to their starting values.`
   );
   if (!ok) {
-    // Revert the dropdown
     const sel = document.getElementById('class-select');
     if (sel) sel.value = activeClass;
     return;
   }
 
+  // Reset the class you're LEAVING so it's clean next time
+  state.resetClassStats(activeClass, CLASSES[activeClass].stats);
+
   activeClass = name;
   state.setCurrentClass(name);
-  state.resetClassStats(name, CLASSES[name].stats);
+  state.initClassStats(name, CLASSES[name].stats);
   fullRender();
 }
 

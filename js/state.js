@@ -1,6 +1,6 @@
 // js/state.js — localStorage-backed character state
 
-const STORAGE_KEY = 'vanguard-hud-v1';
+const STORAGE_KEY = "vanguard-1";
 
 let _s = _load();
 
@@ -13,7 +13,7 @@ function _load() {
 }
 
 function _default() {
-  return { currentClass: null, classes: {}, env: 'outdoor' };
+  return { currentClass: null, classes: {}, env: "outdoor" };
 }
 
 function _save() {
@@ -26,13 +26,23 @@ function _ensureClass(name) {
 
 // ─── Class selection ──────────────────────────────────────────────────────────
 
-export function getCurrentClass()      { return _s.currentClass; }
-export function setCurrentClass(name)  { _s.currentClass = name; _save(); }
+export function getCurrentClass() {
+  return _s.currentClass;
+}
+export function setCurrentClass(name) {
+  _s.currentClass = name;
+  _save();
+}
 
 // ─── Environment (outdoor / indoor — affects MP max) ─────────────────────────
 
-export function getEnv()              { return _s.env || 'outdoor'; }
-export function setEnv(e)             { _s.env = e; _save(); }
+export function getEnv() {
+  return _s.env || "outdoor";
+}
+export function setEnv(e) {
+  _s.env = e;
+  _save();
+}
 
 // ─── Stats ───────────────────────────────────────────────────────────────────
 

@@ -4,43 +4,46 @@
 
 :root {
   /* ── Backgrounds ── */
-  --bg:           #07080d;
-  --bg-panel:     #0f1219;
-  --bg-panel-hi:  #161b27;
-  --bg-hover:     #1c2234;
+  --bg:           #05070c;
+  --bg-panel:     #0c111c;
+  --bg-panel-hi:  #131d2e;
+  --bg-hover:     #18233a;
 
   /* ── Borders ── */
-  --border-dim:    #1a2030;
-  --border:        #26303f; /* lighter top/left edges */
-  --border-bright: #38506e;
+  --border-dim:    #192234;
+  --border:        #24364f;
+  --border-bright: #3a5878;
+  /* Chrome highlight — lighter metallic edge */
+  --chrome-hi:     rgba(80, 160, 255, 0.14);
+  --chrome-lo:     rgba(0, 0, 0, 0.5);
 
   /* ── Accent ── */
-  --accent:        #4fc3f7;
-  --accent-dim:    rgba(79, 195, 247, 0.18);
-  --gold:          #ffc947;
-  --gold-dim:      rgba(255, 201, 71, 0.18);
+  --accent:        #5dd3ff;
+  --accent-dim:    rgba(93, 211, 255, 0.16);
+  --gold:          #ffcc44;
+  --gold-dim:      rgba(255, 204, 68, 0.16);
 
   /* ── Type colours ── */
-  --type-melee:   #ef5350;
+  --type-melee:   #ff5252;
   --type-magic:   #ce93d8;
-  --type-range:   #81c784;
-  --type-react:   #42a5f5;
+  --type-range:   #69f0ae;
+  --type-react:   #40c4ff;
   --type-passive: #90a4ae;
-  --type-scan:    #26c6da;
+  --type-scan:    #18ffff;
 
   /* ── Stat colours ── */
-  --c-ap:   #4fc3f7;
+  --c-ap:   #5dd3ff;
   --c-sp:   #26c6da;
-  --c-hp:   #ef5350;
-  --c-mp:   #81c784;
-  --c-will: #ffc947;
+  --c-hp:   #ff5252;
+  --c-mp:   #69f0ae;
+  --c-will: #ffcc44;
   --c-ult:  #ce93d8;
 
   /* ── Text ── */
-  --text:        #d0d8ef;
-  --text-mid:    #8a9abf;
-  --text-dim:    #4a5577;
-  --text-bright: #ffffff;
+  --text:        #c8d8f0;
+  --text-mid:    #7a94b8;
+  --text-dim:    #3d5577;
+  --text-bright: #e8f4ff;
 
   /* ── Fonts ── */
   --f-display: 'Orbitron',  'Share Tech Mono', 'Courier New', monospace;
@@ -66,17 +69,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-  color: inherit;
-}
-
-select { font-family: inherit; }
-
-a { color: var(--accent); }
+button  { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+select  { font-family: inherit; }
+a       { color: var(--accent); }
 
 h2, h3, h4 {
   font-family: var(--f-display);
