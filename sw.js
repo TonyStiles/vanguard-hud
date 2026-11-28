@@ -47,19 +47,39 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Only handle same-origin GET requests
   if (event.request.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      });
-    }),
-  );
+  const url = new URL(event.request.url);
+  const isNav = event.request.mode === "navigate"
+             || url.pathname.endsWith(".html")
+             || url.pathname.endsWith("/");
+
+  if (isNav) {
+    // ── Network-first for HTML ──────────────────────────────────────────────
+    // Always fetch a fresh index.html when online so new JS/CSS is picked up.
+    // Fall back to cache when offline.
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            caches.open(CACHE).then((c) => c.put(event.request, response.clone()));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request)),
+    );
+  } else {
+    // ── Cache-first for JS / CSS / assets ───────────────────────────────────
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response.ok) {
+            caches.open(CACHE).then((c) => c.put(event.request, response.clone()));
+          }
+          return response;
+        });
+      }),
+    );
+  }
 });

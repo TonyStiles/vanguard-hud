@@ -1,6 +1,6 @@
 // js/app.js — entry point: wires parser, state, render and events
 // ↓ Bump this whenever you publish an update (keep in sync with CACHE in sw.js)
-const APP_VERSION = 9;
+const APP_VERSION = 10;
 
 import { parseClassDefinition }  from './parser.js';
 import * as state                 from './state.js';
