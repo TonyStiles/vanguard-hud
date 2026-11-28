@@ -1,4 +1,6 @@
 // js/app.js — entry point: wires parser, state, render and events
+// ↓ Bump this whenever you publish an update (keep in sync with CACHE in sw.js)
+const APP_VERSION = 9;
 
 import { parseClassDefinition }  from './parser.js';
 import * as state                 from './state.js';
@@ -280,7 +282,9 @@ initLightning();
 // ─── Service worker ───────────────────────────────────────────────────────────
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(reg => {
+  // Versioned URL forces the browser to treat each release as a new SW,
+  // bypassing CDN and browser caches that might serve the old sw.js.
+  navigator.serviceWorker.register(`./sw.js?v=${APP_VERSION}`).then(reg => {
     // When a new SW version installs and activates, auto-reload so players
     // always get fresh class files after a publisher bumps the cache version.
     reg.addEventListener('updatefound', () => {

@@ -35,14 +35,24 @@ No server required. No build step. Works on any device with a browser.
 
 Whenever you change any files (class definitions, CSS, JS), players automatically get the update:
 
-1. **Bump the cache version** in `sw.js` — change the first line:
-   ```js
-   const CACHE = "vanguard-hud-v6"; // ← increment this number
-   ```
-2. Push all changed files to GitHub.
-3. When a player next visits or refreshes the page, their browser detects the new service worker, installs it, and **the app automatically reloads with fresh files** (they'll see a brief "Update ready — reloading…" toast).
+1. **Bump the version number in two places** — use the same number in both:
 
-> **Players do not need to do a hard refresh.** A normal page visit is enough once you've bumped the cache version.
+   `sw.js` (first line):
+   ```js
+   const CACHE = "vanguard-hud-v10"; // ← increment
+   ```
+   `js/app.js` (third line):
+   ```js
+   const APP_VERSION = 10;            // ← same number
+   ```
+
+2. Push all changed files to GitHub.
+
+3. Players visiting the page receive the update automatically — a brief "Update ready — reloading…" toast appears and the page refreshes with fresh content.
+
+> **If a player is still seeing the old version** after a minute or two, they need to clear site data once:
+> - **Android Chrome**: Menu (⋮) → Settings → Privacy → Clear browsing data → Cached images and files
+> - **iOS Safari**: Settings → Safari → Advanced → Website Data → delete your domain
 
 ---
 
